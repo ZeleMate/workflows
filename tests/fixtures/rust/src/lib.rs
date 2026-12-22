@@ -20,7 +20,7 @@ pub fn shout(name: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::greet;
+    use super::{greet, shout};
     use proptest::prelude::*;
 
     #[test]
@@ -28,10 +28,21 @@ mod tests {
         assert_eq!(greet("world"), "Hello, world!");
     }
 
+    #[test]
+    fn shouts_non_empty_and_empty() {
+        assert_eq!(shout("world"), "HELLO, WORLD!");
+        assert_eq!(shout("   "), "HELLO!");
+    }
+
     proptest! {
         #[test]
         fn always_contains_name(name in ".*") {
             prop_assert!(greet(&name).contains(&name));
+        }
+
+        #[test]
+        fn shout_starts_with_hello(name in ".*") {
+            prop_assert!(shout(&name).starts_with("HELLO"));
         }
     }
 }
