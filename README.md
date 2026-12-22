@@ -9,7 +9,7 @@ Reusable GitHub Actions workflows for CI and security scanning. Repos call them 
 | `repo-lint.yml` | The caller's pre-commit hooks, and a check that every job in the caller's `ci.yml` is in its merge gate's `needs` | `skip-hooks`, `ci-workflow`, `merge-gate-job` (all optional) |
 | `python.yml` | uv, Ruff, pyright or mypy, pytest with coverage on each Python version, 90% changed-line coverage on PRs | `python-versions` (required JSON list, lowest first), `type-checker`, `working-directory` |
 | `typescript.yml` | pnpm, Prettier, lint, type check, Vitest with coverage, 90% changed-line coverage on PRs, build | `working-directory`, `node-version` |
-| `rust.yml` | rustfmt, clippy, nextest, doc tests, cargo-deny, on the toolchain in `rust-toolchain.toml` | `working-directory` |
+| `rust.yml` | rustfmt, clippy, nextest with coverage, 90% changed-line coverage on PRs, doc tests, cargo-deny, on the toolchain in `rust-toolchain.toml` | `working-directory` |
 | `go.yml` | golangci-lint (format check and lint), `go vet`, `go mod tidy -diff` and `go mod verify`, build, `go test -race` with coverage on each Go version, 90% changed-line coverage on PRs on the first (floor) version, govulncheck on the last | `go-versions` (required JSON list, lowest first), `working-directory` |
 | `security.yml` | OSV-Scanner on lockfiles, Gitleaks on full history, and Semgrep when `sast` is true | `sast` |
 
