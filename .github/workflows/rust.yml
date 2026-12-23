@@ -42,13 +42,13 @@ jobs:
         working-directory: ${{ github.workspace }}
       - run: rustup show active-toolchain || rustup toolchain install  # installs the rust-toolchain.toml pin
       - run: rustup component add llvm-tools-preview
-      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c  # v2.90.8
+      - uses: taiki-e/install-action@796b71f44efba433c90f3fb578eeb2fc2e0c364c  # v2.91.2
         with:
           tool: cargo-nextest,cargo-deny,cargo-llvm-cov
       - run: cargo fmt --check
       - run: cargo clippy --all-targets --locked -- -D warnings
       - run: cargo llvm-cov nextest --locked --cobertura --output-path "$RUNNER_TEMP/coverage.xml"
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         if: github.event_name == 'pull_request'
       - name: Changed-line coverage ≥ 90%
         if: github.event_name == 'pull_request'
