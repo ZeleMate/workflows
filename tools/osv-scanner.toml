@@ -35,6 +35,11 @@ ignoreUntil = 2027-02-10
 reason = "wcmatch 8.5.2 is pinned by Semgrep (~=8.3; fixed in 11.2); a crafted file name in a scanned repo can slow its path globs, and the worst case is a CI job hitting its timeout"
 
 [[IgnoredVulns]]
+id = "GHSA-5fhc-4v76-7q52"
+ignoreUntil = 2027-02-10
+reason = "wcmatch 8.5.2 is pinned by Semgrep (~=8.3; fixed in 13.0.0); the GLOBSTAR case of GHSA-53pm-wgxf-c6qf can slow path globs, and the worst case is a CI job hitting its timeout"
+
+[[IgnoredVulns]]
 id = "GHSA-xcq7-p3pf-p88h"
 ignoreUntil = 2027-02-10
 reason = "opentelemetry-api 1.37 is pinned by Semgrep; used only for its own telemetry, which runs with --metrics off"
