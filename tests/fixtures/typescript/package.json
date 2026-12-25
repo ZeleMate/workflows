@@ -7,7 +7,7 @@
   "author": "Fixture",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/example/fixture.git"
+    "url": "git+https://github.com/example/Fixture.git"
   },
   "type": "module",
   "exports": {
@@ -26,17 +26,15 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint .",
+    "lint": "oxlint --deny-warnings .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.0",
-    "eslint": "^10.0.0",
-    "eslint-config-prettier": "^10.0.0",
-    "typescript-eslint": "^8.40.0",
+    "oxlint": "^1.95.0",
+    "oxlint-tsgolint": "^7.0.2008",
     "@types/node": "^26.0.0",
     "@vitest/coverage-v8": "^5.0.0",
     "fast-check": "^4.0.0",
