@@ -11,7 +11,7 @@ Reusable GitHub Actions workflows for CI and security scanning. Repos call them 
 | `typescript.yml` | pnpm, Prettier, lint, type check, Vitest with coverage, 90% changed-line coverage on PRs, build | `working-directory`, `node-version` |
 | `rust.yml` | rustfmt, clippy, nextest with coverage, 90% changed-line coverage on PRs, doc tests, cargo-deny, on the toolchain in `rust-toolchain.toml` | `working-directory` |
 | `go.yml` | golangci-lint (format check and lint), `go vet`, `go mod tidy -diff` and `go mod verify`, build, `go test -race` with coverage on each Go version, 90% changed-line coverage on PRs on the first (floor) version, govulncheck on the last | `go-versions` (required JSON list, lowest first), `working-directory` |
-| `security.yml` | OSV-Scanner on lockfiles, Gitleaks on full history, and Semgrep when `sast` is true | `sast` |
+| `security.yml` | OSV-Scanner on lockfiles (a PR fails only on advisories it adds), Gitleaks on full history, and Semgrep when `sast` is true | `sast` |
 
 No workflow takes a secret.
 
@@ -32,6 +32,8 @@ jobs:
 ```
 
 The caller grants `contents: read` to each calling job. A called workflow can only lower that.
+
+On a pull request, `security.yml` compares the lockfiles with the base branch and fails only on advisories the PR adds. On every other event it fails on any advisory. So also call it on pushes to the default branch and on a schedule, or a new advisory against an unchanged dependency goes unnoticed.
 
 Keep one merge gate job in the caller (`ci-ok` by default) that `needs` every other job and is the single required status check. `repo-lint.yml` fails if a job is missing from it.
 

@@ -78,6 +78,7 @@ jobs:
       - run: go mod tidy -diff && go mod verify
         working-directory: tools/go
       - run: ./scripts/test_check_merge_gate.sh
+      - run: ./scripts/test_scan_dependencies.sh
 
   # Single required status check. Fails if any job failed or was cancelled.
   ci-ok:

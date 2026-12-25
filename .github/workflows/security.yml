@@ -59,17 +59,24 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2  # a PR's merge commit and the base branch it is compared with
+      # This workflow's own repo at the SHA the caller pinned, for the scan script.
+      # Moved out of the workspace so the scanner never sees it.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .central
+          persist-credentials: false
+      - run: mv .central "$RUNNER_TEMP/central"
       - name: Install osv-scanner (checksum-verified)
         run: |
           curl -fsSL -o "$RUNNER_TEMP/osv-scanner" "https://github.com/google/osv-scanner/releases/download/v${OSV_VERSION}/osv-scanner_linux_amd64"
           echo "${OSV_SHA256}  $RUNNER_TEMP/osv-scanner" | sha256sum -c -
           chmod +x "$RUNNER_TEMP/osv-scanner"
+      # A PR fails only on advisories it adds; every other event fails on any advisory.
       - name: Scan lockfiles
-        run: |
-          args=(scan source --recursive)
-          # The eval harness lock has a non-standard name, so name it explicitly.
-          [ -f evals/run.py.lock ] && args+=(--lockfile "uv.lock:evals/run.py.lock")
-          "$RUNNER_TEMP/osv-scanner" "${args[@]}" .
+        run: '"$RUNNER_TEMP/central/scripts/scan_dependencies.sh" "$RUNNER_TEMP/osv-scanner" "$GITHUB_EVENT_NAME"'
 
   secrets:
     name: secrets (gitleaks)

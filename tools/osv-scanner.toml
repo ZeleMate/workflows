@@ -1,5 +1,5 @@
 # Advisories accepted for the CI tool lock next to this file.
-# Semgrep pins these packages (mcp==1.29.0, opentelemetry-api~=1.37.0, wcmatch~=8.3), so
+# Semgrep pins these packages (mcp==1.29.0, wcmatch~=8.3), so
 # they cannot be upgraded until Semgrep moves. The workflows only run `semgrep scan`, never
 # Semgrep's MCP server or client, and nothing in the lock is shipped.
 # Each entry expires, so the scan fails again and the ignore gets re-checked.
@@ -38,13 +38,3 @@ reason = "wcmatch 8.5.2 is pinned by Semgrep (~=8.3; fixed in 11.2); a crafted f
 id = "GHSA-5fhc-4v76-7q52"
 ignoreUntil = 2027-02-10
 reason = "wcmatch 8.5.2 is pinned by Semgrep (~=8.3; fixed in 13.0.0); the GLOBSTAR case of GHSA-53pm-wgxf-c6qf can slow path globs, and the worst case is a CI job hitting its timeout"
-
-[[IgnoredVulns]]
-id = "GHSA-xcq7-p3pf-p88h"
-ignoreUntil = 2027-02-10
-reason = "opentelemetry-api 1.37 is pinned by Semgrep; used only for its own telemetry, which runs with --metrics off"
-
-[[IgnoredVulns]]
-id = "GHSA-mf5v-w3w3-f6cg"
-ignoreUntil = 2027-02-10
-reason = "opentelemetry-api 1.37 is pinned by Semgrep; the ReDoS is in traceparent extraction from untrusted carriers, which semgrep scan never does"
