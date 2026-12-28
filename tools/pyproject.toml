@@ -16,3 +16,8 @@ dependencies = [
 package = false
 # 7-day supply-chain cooldown.
 exclude-newer = "7 days"
+# Semgrep pins vulnerable mcp==1.29.0 and wcmatch~=8.3; override until upstream loosens them.
+override-dependencies = [
+    "mcp>=1.30.0,<2",
+    "wcmatch>=13.0.0",
+]
