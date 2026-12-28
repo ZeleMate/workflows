@@ -6,9 +6,18 @@ The merge gate is the single required status check. A job missing from its
 `needs` can fail without turning the gate red.
 """
 
+import os
 import sys
 
 import yaml
+
+
+def resolve_workflow_path(path: str) -> str:
+    resolved = os.path.realpath(path)
+    base_dir = os.path.realpath(os.getcwd())
+    if not resolved.startswith(base_dir + os.sep):
+        raise SystemExit(f"{path}: workflow path must be inside {base_dir}")
+    return resolved
 
 
 def missing_from_gate(workflow: dict, gate: str) -> list[str]:
@@ -23,7 +32,8 @@ def missing_from_gate(workflow: dict, gate: str) -> list[str]:
 
 def main() -> None:
     path, gate = sys.argv[1], sys.argv[2]
-    with open(path, encoding="utf-8") as fh:
+    workflow_path = resolve_workflow_path(path)
+    with open(workflow_path, encoding="utf-8") as fh:
         workflow = yaml.safe_load(fh)
     missing = missing_from_gate(workflow, gate)
     if missing:
