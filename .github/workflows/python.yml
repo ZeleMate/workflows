@@ -55,18 +55,18 @@ jobs:
           enable-cache: true
           cache-dependency-glob: "${{ inputs.working-directory }}/uv.lock"
           python-version: ${{ matrix.python }}
-      - run: uv sync --locked
-      - run: uv run ruff format --check .
-      - run: uv run ruff check .
+      - run: uv sync --locked --no-build
+      - run: uv run --no-build ruff format --check .
+      - run: uv run --no-build ruff check .
       - name: Type check
         env:
           TYPE_CHECKER: ${{ inputs.type-checker }}
         run: |
           case "$TYPE_CHECKER" in
-            pyright|mypy) uv run "$TYPE_CHECKER" ;;
+            pyright|mypy) uv run --no-build "$TYPE_CHECKER" ;;
             *) echo "::error::type-checker must be pyright or mypy, got '$TYPE_CHECKER'"; exit 1 ;;
           esac
-      - run: uv run pytest --cov --cov-report=xml --cov-report=term
+      - run: uv run --no-build pytest --cov --cov-report=xml --cov-report=term
       - name: Changed-line coverage ≥ 90%
         if: github.event_name == 'pull_request' && matrix.python == fromJSON(inputs.python-versions)[0]
         env:
