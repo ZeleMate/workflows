@@ -89,6 +89,8 @@ jobs:
       - run: go test -race -covermode=atomic -coverprofile=coverage.out ./...
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         if: github.event_name == 'pull_request' && env.FLOOR == 'true'
+        with:
+          prune-cache: true
       - name: Changed-line coverage ≥ 90%
         if: github.event_name == 'pull_request' && env.FLOOR == 'true'
         env:
